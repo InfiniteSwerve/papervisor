@@ -25,6 +25,10 @@ venv/
 env/
 .venv/
 
+# UV
+.python-version
+uv.lock
+
 # Environment variables
 .env
 

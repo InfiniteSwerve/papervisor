@@ -18,12 +18,11 @@ A command-line tool that pulls academic papers from Semantic Scholar, filters th
 git clone https://github.com/InfiniteSwerve/papervisor.git
 cd papervisor
 
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+# Install with UV
+uv sync
 
-# Install dependencies
-pip install -e .
+# Or run directly without installing
+uv run papervisor --help
 ```
 
 ## Configuration
@@ -57,57 +56,57 @@ DIGEST_SIZE=10
 
 ```bash
 # Weekly digest with default topics
-papervisor digest
+uv run papervisor digest
 
 # Daily digest
-papervisor digest -p daily
+uv run papervisor digest -p daily
 
 # Custom topics
-papervisor digest -t "medical imaging" -t "transformers" -t "segmentation"
+uv run papervisor digest -t "medical imaging" -t "transformers" -t "segmentation"
 
 # Filter to specific year
-papervisor digest -y 2024
+uv run papervisor digest -y 2024
 
 # Save output to file
-papervisor digest --save -o markdown
+uv run papervisor digest --save -o markdown
 
 # Table view for quick scanning
-papervisor digest -o table
+uv run papervisor digest -o table
 
 # JSON output for programmatic use
-papervisor digest -o json
+uv run papervisor digest -o json
 
 # Use keyword scoring instead of LLM
-papervisor digest --no-llm
+uv run papervisor digest --no-llm
 ```
 
 ### Search Papers
 
 ```bash
 # Basic search
-papervisor search "vision transformers medical imaging"
+uv run papervisor search "vision transformers medical imaging"
 
 # Search with year filter
-papervisor search "self-supervised learning" -y 2024
+uv run papervisor search "self-supervised learning" -y 2024
 
 # Search without venue filtering
-papervisor search "attention mechanisms" --no-venue-filter
+uv run papervisor search "attention mechanisms" --no-venue-filter
 ```
 
 ### View Configuration
 
 ```bash
 # Show configured topics
-papervisor topics
+uv run papervisor topics
 
 # Show target venues
-papervisor venues
+uv run papervisor venues
 ```
 
 ## Example Output
 
 ```
-$ papervisor digest -t "medical imaging" -t "vision transformers" -l 5
+$ uv run papervisor digest -t "medical imaging" -t "vision transformers" -l 5
 
 🔍 Searching for papers...
 Topics: medical imaging, vision transformers
@@ -185,8 +184,7 @@ papervisor/
 │   └── main.py             # CLI entry point
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
-├── setup.py
+├── pyproject.toml
 └── README.md
 ```
 
